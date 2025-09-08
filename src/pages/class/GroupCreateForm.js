@@ -17,7 +17,7 @@ const CreateGroup = () => {
     const fetchMembers = async () => {
       try {
         const res = await axios.get(
-          `/class/${classId}/members`,
+          `${process.env.REACT_APP_API_BASE_URL}/class-service/class/${classId}/members`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -49,7 +49,7 @@ const CreateGroup = () => {
     try {
       // 1. Buat grup
       const createRes = await axios.post(
-        `/groups/${classId}`,
+        `${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/${classId}`,
         {
           name: form.name,
         },
@@ -67,7 +67,7 @@ const CreateGroup = () => {
       for (const email of selectedMembers) {
         try {
           await axios.post(
-            `/groups/${newGroup.id}/addMember`,
+            `${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/${newGroup.id}/addMember`,
             {
             //   groupId: newGroup.id,
               email

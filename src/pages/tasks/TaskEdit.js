@@ -27,7 +27,7 @@ const TaskEdit = () => {
     const fetchProgress = async () => {
       try {
         const res = await axios.get(
-          `/progress/task/individual/${taskId}`,
+          `${process.env.REACT_APP_API_BASE_URL}/progress-service/progress/task/individual/${taskId}`,
           { headers: { Authorization: `Bearer ${user.token}` } }
         );
 
@@ -89,7 +89,7 @@ const TaskEdit = () => {
         );
 
         const response = await axios.put(
-          `/progress/${progressId}`,
+          `${process.env.REACT_APP_API_BASE_URL}/progress-service/progress/${progressId}`,
           formData,
           {
             headers: {
@@ -123,7 +123,7 @@ const TaskEdit = () => {
         );
 
         const response = await axios.put(
-          `/progress/${progressId}/comment`,
+          `${process.env.REACT_APP_API_BASE_URL}/progress-service/progress/${progressId}/comment`,
           formData,
           {
             headers: {

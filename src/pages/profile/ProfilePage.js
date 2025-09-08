@@ -12,7 +12,7 @@ export default function ProfilePage() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await axios.get(`/users/profile`, {
+        const res = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/user-service/users/profile`, {
           headers: { Authorization: `Bearer ${user.token}` },
         });
         setProfile(res.data);
@@ -33,7 +33,7 @@ export default function ProfilePage() {
       }
 
       await axios.put(
-        `/users/update`,
+        `${process.env.REACT_APP_API_BASE_URL}/user-service/users/update`,
         { password: form.password },
         {
           headers: { Authorization: `Bearer ${user.token}` },

@@ -40,7 +40,7 @@ const TaskCreateClass = () => {
 
     try {
       await axios.post(
-        `/tasks/${classId}`,
+        `${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/${classId}`,
         {
           ...form,
           deadline: new Date(form.deadline).toISOString(), // konversi ke format ISO

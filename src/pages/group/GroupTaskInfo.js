@@ -21,7 +21,7 @@ const GroupTaskInfo = () => {
       try {
         // Ambil detail tugas dari group-task-service
         const taskRes = await axios.get(
-          `/groups/${groupId}/tasks/${taskId}`,
+          `${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/${groupId}/tasks/${taskId}`,
           {
             headers: { Authorization: `Bearer ${user.token}` },
           }
@@ -29,7 +29,7 @@ const GroupTaskInfo = () => {
 
         // Ambil semua progress dari progress-service
         const progressRes = await axios.get(
-          `/progress/task/group/${taskId}`,
+          `${process.env.REACT_APP_API_BASE_URL}/progress-service/progress/task/group/${taskId}`,
           {
             headers: { Authorization: `Bearer ${user.token}` },
           }

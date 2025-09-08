@@ -24,7 +24,7 @@ const DosenDashboard = () => {
     const fetchClassCount = async () => {
       setLoadingClassCount(true);
       try {
-        const res = await axios.get(`/class/count`, {
+        const res = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/class-service/class/count`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.data.success) setClassCount(res.data.count);
@@ -39,10 +39,10 @@ const DosenDashboard = () => {
       setLoadingTaskCount(true);
       try {
         const [connectedRes, notConnectedRes] = await Promise.all([
-          axios.get(`/tasks/count/connected`, {
+          axios.get(`${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/count/connected`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get(`/tasks/count/not-connected`, {
+          axios.get(`${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/count/not-connected`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);
@@ -63,7 +63,7 @@ const DosenDashboard = () => {
     const fetchGroups = async () => {
       setLoadingGroups(true);
       try {
-        const res = await axios.get(`/groups/my-groups`, {
+        const res = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/my-groups`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.data.success) setGroups(res.data.groups);

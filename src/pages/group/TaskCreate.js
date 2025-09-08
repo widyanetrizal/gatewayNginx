@@ -39,7 +39,7 @@ export default function GroupTaskCreate() {
 
     try {
       const res = await axios.post(
-        `/groups/tasks/${groupId}`,
+        `${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/tasks/${groupId}`,
         form,
         {
           headers: {

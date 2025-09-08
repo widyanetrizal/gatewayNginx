@@ -14,7 +14,7 @@ const NotifikasiPage = () => {
     const fetchNotifications = async () => {
       try {
         const res = await axios.get(
-          `/notifications/${user.userId}`,
+          `${process.env.REACT_APP_API_BASE_URL}/notification-service/notifications/${user.userId}`,
           {
             headers: { Authorization: `Bearer ${user.token}` },
           }
@@ -62,7 +62,7 @@ const NotifikasiPage = () => {
       await Promise.all(
         selected.map((id) =>
           axios.delete(
-            `/notifications/${id}/${user.userId}`,
+            `${process.env.REACT_APP_API_BASE_URL}/notification-service/notifications/${id}/${user.userId}`,
             {
               headers: { Authorization: `Bearer ${user.token}` },
             }

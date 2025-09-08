@@ -19,7 +19,7 @@ export default function EditMasterTask() {
       try {
         const token = localStorage.getItem("token"); // ambil token
         const res = await axios.get(
-          `/tasks/master/${masterTaskId}`,
+          `${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/master/${masterTaskId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -58,7 +58,7 @@ export default function EditMasterTask() {
     try {
       const token = localStorage.getItem("token");
       await axios.put(
-        `/tasks/master/${masterTaskId}`,
+        `${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/master/${masterTaskId}`,
         formData,
         {
           headers: {

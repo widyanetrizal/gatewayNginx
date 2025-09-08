@@ -16,7 +16,7 @@ export default function GroupListPage() {
   const fetchGroups = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await axios.get(`/groups/no-class`, {
+      const res = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/no-class`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

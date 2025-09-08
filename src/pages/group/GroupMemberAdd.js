@@ -13,7 +13,7 @@ export default function GroupMemberAdd() {
     e.preventDefault();
     try {
       await axios.post(
-        `/groups/${groupId}/addMember`,
+        `${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/${groupId}/addMember`,
         { email },
         {
           headers: { Authorization: `Bearer ${token}` },

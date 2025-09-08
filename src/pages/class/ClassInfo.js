@@ -42,13 +42,13 @@ const ClassInfo = () => {
         setRole(payload.role);
 
         const [classRes, taskRes, groupRes] = await Promise.all([
-          axios.get(`/class/${classId}`, {
+          axios.get(`${process.env.REACT_APP_API_BASE_URL}/class-service/class/${classId}`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get(`/tasks/class/${classId}`, {
+          axios.get(`${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/class/${classId}`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get(`/groups/class/${classId}`, {
+          axios.get(`${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/class/${classId}`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);
@@ -72,7 +72,7 @@ const ClassInfo = () => {
     try {
       const token = localStorage.getItem("token");
       const res = await axios.put(
-        `/class/${classId}`,
+        `${process.env.REACT_APP_API_BASE_URL}/class-service/class/${classId}`,
         { name: updateName, mataKuliah: updateMataKuliah },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -89,7 +89,7 @@ const ClassInfo = () => {
     if (!window.confirm("Yakin ingin menghapus kelas ini?")) return;
     try {
       const token = localStorage.getItem("token");
-      await axios.delete(`/class/${classId}`, {
+      await axios.delete(`${process.env.REACT_APP_API_BASE_URL}/class-service/class/${classId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       alert("Kelas berhasil dihapus.");
@@ -104,7 +104,7 @@ const ClassInfo = () => {
     if (!window.confirm(`Yakin ingin menghapus tugas "${judul}"?`)) return;
     try {
       const token = localStorage.getItem("token");
-      await axios.delete(`/tasks/master/${taskId}`, {
+      await axios.delete(`${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/master/${taskId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setTasks(tasks.filter((t) => t.id !== taskId));
@@ -410,7 +410,7 @@ const AssignedTasksByMasterWrapper = ({ masterTaskId }) => {
       try {
         const token = localStorage.getItem("token");
         const res = await axios.get(
-          `/tasks/master/${masterTaskId}`,
+          `${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/master/${masterTaskId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

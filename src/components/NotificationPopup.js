@@ -9,11 +9,11 @@ export default function NotificationPopup({ userId, token }) {
 
   useEffect(() => {
     if (!userId) {
-    console.warn("NotificationPopup: userId tidak ada atau kosong");
-    return;
-  }
+      console.warn("NotificationPopup: userId tidak ada atau kosong");
+      return;
+    }
 
-  console.log("NotificationPopup: userId =", userId);
+    console.log("NotificationPopup: userId =", userId);
 
     // const SOCKET_URL = process.env.REACT_APP_API_URL;
 
@@ -31,7 +31,10 @@ export default function NotificationPopup({ userId, token }) {
     socket.on("notification", (data) => {
       console.log("Notification received", data);
       if (!data.isRead) {
-        setToasts((prev) => [{ ...data, _key: Date.now() + Math.random() }, ...prev]);
+        setToasts((prev) => [
+          { ...data, _key: Date.now() + Math.random() },
+          ...prev,
+        ]);
       }
     });
 
@@ -47,7 +50,7 @@ export default function NotificationPopup({ userId, token }) {
   const markAsRead = async (id) => {
     try {
       await axios.put(
-        `/notifications/${id}/read`,
+        `${process.env.REACT_APP_API_BASE_URL}/notification-service/notifications/${id}/read`,
         {},
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -81,7 +84,9 @@ export default function NotificationPopup({ userId, token }) {
           <Toast.Body>
             <div>{toast.message}</div>
             <div className="mt-2">
-              <small className="text-muted">Dari: {toast.service || "System"}</small>
+              <small className="text-muted">
+                Dari: {toast.service || "System"}
+              </small>
             </div>
           </Toast.Body>
         </Toast>

@@ -39,7 +39,7 @@ const TaskCreate = () => {
 
     try {
       await axios.post(
-        `/tasks/`,
+        `${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/`,
         form,
         {
           headers: {

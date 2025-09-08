@@ -16,7 +16,7 @@ const TaskIndividu = () => {
   // Fetch hanya tugas yang tidak punya classId
   const fetchTasks = useCallback(async () => {
     try {
-      const res = await axios.get(`/tasks/no-class`, {
+      const res = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/no-class`, {
         headers: { Authorization: `Bearer ${user.token}` },
       });
 
@@ -33,7 +33,7 @@ const TaskIndividu = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Yakin ingin menghapus tugas ini?")) return;
     try {
-      await axios.delete(`/tasks/${id}`, {
+      await axios.delete(`${process.env.REACT_APP_API_BASE_URL}/task-service/tasks/${id}`, {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       fetchTasks();

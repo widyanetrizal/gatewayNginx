@@ -12,7 +12,7 @@ const MyClasses = () => {
   useEffect(() => {
     const fetchClasses = async () => {
       try {
-        const response = await axios.get(`/class/`, {
+        const response = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/class-service/class/`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },

@@ -39,7 +39,7 @@ const CreateGroup = () => {
     try {
       // 1. Buat grup
       const createRes = await axios.post(
-        `/groups/`,
+        `${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/`,
         {
           name: form.name,
         },
@@ -57,7 +57,7 @@ const CreateGroup = () => {
       for (const email of form.memberEmails) {
         try {
           await axios.post(
-            `/groups/${newGroup.id}/addMember`,
+            `${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/${newGroup.id}/addMember`,
             { email },
             {
               headers: {

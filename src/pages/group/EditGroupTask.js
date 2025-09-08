@@ -19,7 +19,7 @@ export default function EditGroupTask() {
     async function fetchTask() {
       try {
         const res = await axios.get(
-          `/groups/${groupId}/tasks/${taskId}`,
+          `${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/${groupId}/tasks/${taskId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -56,7 +56,7 @@ export default function EditGroupTask() {
     e.preventDefault();
     try {
       await axios.put(
-        `/groups/${groupId}/tasks/${taskId}`,
+        `${process.env.REACT_APP_API_BASE_URL}/group-task-service/groups/${groupId}/tasks/${taskId}`,
         formData,
         {
           headers: { Authorization: `Bearer ${token}` },
